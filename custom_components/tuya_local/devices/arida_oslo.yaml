@@ -1,0 +1,230 @@
+name: Oslo Dehumidifier
+products:
+  - id: 6zaodn3fsregdekf
+    manufacturer: Arida
+    model: Oslo
+entities:
+  - entity: humidifier
+    class: dehumidifier
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 6
+        type: integer
+        name: current_humidity
+      - id: 103
+        type: string
+        name: humidity
+        mapping:
+          - dps_val: "CONTINUOUS"
+            value: 35
+          - dps_val: "40"
+            value: 40
+          - dps_val: "45"
+            value: 45
+          - dps_val: "50"
+            value: 50
+          - dps_val: "55"
+            value: 55
+          - dps_val: "60"
+            value: 60
+          - dps_val: "65"
+            value: 65
+          - dps_val: "70"
+            value: 70
+          - dps_val: "75"
+            value: 75
+          - dps_val: "80"
+            value: 80
+      - id: 5
+        type: string
+        name: mode
+        mapping:
+          - dps_val: "AUTO"
+            value: auto
+          - dps_val: "LOW"
+            value: low
+          - dps_val: "HIGH"
+            value: high
+          - dps_val: "SLEEP"
+            value: sleep
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 7
+        type: integer
+        name: sensor
+        unit: C
+  - entity: binary_sensor
+    name: Tank full
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 4
+            value: true
+          - value: false
+  - entity: binary_sensor
+    name: Tilted
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 1
+            value: true
+          - value: false
+  - entity: binary_sensor
+    name: Check unit
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 2
+            value: true
+          - value: false
+  - entity: binary_sensor
+    name: Energy saving
+    category: diagnostic
+    dps:
+      - id: 19
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 8
+            value: true
+          - value: false
+  - entity: select
+    name: Target humidity preset
+    icon: "mdi:water-percent"
+    category: config
+    dps:
+      - id: 103
+        type: string
+        name: option
+        mapping:
+          - dps_val: "CONTINUOUS"
+            value: continuous
+          - dps_val: "40"
+            value: "40%"
+          - dps_val: "45"
+            value: "45%"
+          - dps_val: "50"
+            value: "50%"
+          - dps_val: "55"
+            value: "55%"
+          - dps_val: "60"
+            value: "60%"
+          - dps_val: "65"
+            value: "65%"
+          - dps_val: "70"
+            value: "70%"
+          - dps_val: "75"
+            value: "75%"
+          - dps_val: "80"
+            value: "80%"
+  - entity: select
+    name: Timer
+    icon: "mdi:timer-outline"
+    category: config
+    dps:
+      - id: 17
+        type: string
+        name: option
+        mapping:
+          - dps_val: "CANCEL"
+            value: cancel
+          - dps_val: "1hr"
+            value: 1h
+          - dps_val: "2hr"
+            value: 2h
+          - dps_val: "3hr"
+            value: 3h
+          - dps_val: "4hr"
+            value: 4h
+          - dps_val: "5hr"
+            value: 5h
+          - dps_val: "6hr"
+            value: 6h
+          - dps_val: "7hr"
+            value: 7h
+          - dps_val: "8hr"
+            value: 8h
+          - dps_val: "9hr"
+            value: 9h
+          - dps_val: "10hr"
+            value: 10h
+          - dps_val: "11hr"
+            value: 11h
+          - dps_val: "12hr"
+            value: 12h
+  - entity: select
+    name: Damper
+    icon: "mdi:air-filter"
+    category: config
+    dps:
+      - id: 102
+        type: string
+        name: option
+        mapping:
+          - dps_val: "HOLD"
+            value: hold
+          - dps_val: "UP"
+            value: up
+          - dps_val: "FRONT"
+            value: front
+          - dps_val: "WIDE"
+            value: wide
+  - entity: select
+    name: Display brightness
+    icon: "mdi:brightness-6"
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        mapping:
+          - dps_val: "L0"
+            value: l0
+          - dps_val: "L1"
+            value: l1
+          - dps_val: "L2"
+            value: l2
+          - dps_val: "L3"
+            value: l3
+          - dps_val: "L4"
+            value: l4
+          - dps_val: "L5"
+            value: l5
+          - dps_val: "H"
+            value: high
+  - entity: switch
+    name: Ionizer
+    icon: "mdi:shimmer"
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+  - entity: light
+    name: Tank light
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: lock
+    name: Child lock
+    category: config
+    dps:
+      - id: 105
+        type: boolean
+        name: lock
